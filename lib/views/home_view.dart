@@ -46,9 +46,6 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    final compareKey = widget.viewModel.compareKey;
-    final isReversed = widget.viewModel.isReversed;
-
     return AnimatedBuilder(
       animation: widget.viewModel,
       builder: (context, child) => Scaffold(
@@ -73,161 +70,241 @@ class _HomeViewState extends State<HomeView> {
         ),
         body: ListView(
           children: [
-            Container(
-              height: 50,
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                color: ColorScheme.of(context).tertiary,
-                border: Border(
-                  bottom: BorderSide(
-                    color: ColorScheme.of(context).outline,
-                    width: 1,
-                  ),
-                ),
-              ),
+            Padding(
+              padding: const EdgeInsets.all(20),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextButton(
-                        onPressed: () =>
-                            widget.viewModel.changeSort(ContactCompareKey.name),
-                        child: Text(
-                          "Nome",
-                          style: compareKey == ContactCompareKey.name
-                              ? TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 20,
-                                  color: ColorScheme.of(context).onPrimary,
-                                )
-                              : TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20,
-                                  color: ColorScheme.of(context).onSecondary,
-                                ),
-                        ),
+                spacing: 20,
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: ColorScheme.of(context).secondary,
                       ),
-                      Icon(
-                        isReversed
-                            ? Icons.keyboard_arrow_down
-                            : Icons.keyboard_arrow_up,
-                        color: compareKey == ContactCompareKey.name
-                            ? ColorScheme.of(context).onSecondary
-                            : Colors.transparent,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "A Receber",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                            ),
+                          ),
+                          Text(
+                            PaymentObject.formatCurrency(
+                              widget.viewModel.contacts.fold(
+                                0,
+                                (total, contact) =>
+                                    total +
+                                    (contact.balance > 0 ? contact.balance : 0),
+                              ),
+                            ),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextButton(
-                        onPressed: () => widget.viewModel.changeSort(
-                          ContactCompareKey.balance,
-                        ),
-                        child: Text(
-                          "Saldo",
-                          style: compareKey == ContactCompareKey.balance
-                              ? TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 20,
-                                  color: ColorScheme.of(context).onPrimary,
-                                )
-                              : TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20,
-                                  color: ColorScheme.of(context).onSecondary,
-                                ),
-                        ),
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: ColorScheme.of(context).tertiary,
                       ),
-                      Icon(
-                        isReversed
-                            ? Icons.keyboard_arrow_down
-                            : Icons.keyboard_arrow_up,
-                        color: compareKey == ContactCompareKey.balance
-                            ? ColorScheme.of(context).onSecondary
-                            : Colors.transparent,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "A Pagar",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                            ),
+                          ),
+                          Text(
+                            PaymentObject.formatCurrency(
+                              widget.viewModel.contacts.fold(
+                                0,
+                                (total, contact) =>
+                                    total +
+                                    (contact.balance < 0 ? contact.balance : 0),
+                              ),
+                            ),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),
             ),
-            Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: ColorScheme.of(context).secondary,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "A Receber",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
-                          ),
-                        ),
-                        Text(
-                          PaymentObject.formatCurrency(
-                            widget.viewModel.contacts.fold(
-                              0,
-                              (total, contact) =>
-                                  total +
-                                  (contact.balance > 0 ? contact.balance : 0),
-                            ),
-                          ),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: ColorScheme.of(context).tertiary,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "A Pagar",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
-                          ),
-                        ),
-                        Text(
-                          PaymentObject.formatCurrency(
-                            widget.viewModel.contacts.fold(
-                              0,
-                              (total, contact) =>
-                                  total +
-                                  (contact.balance < 0 ? contact.balance : 0),
-                            ),
-                          ),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Row(
+                spacing: 10,
+                children: <Widget>[
+                  MenuAnchor(
+                    menuChildren: [
+                      MenuItemButton(
+                        closeOnActivate: false,
+                        onPressed: () {
+                          if (widget.viewModel.compareKey ==
+                              ContactCompareKey.name) {
+                            widget.viewModel.changeSortDirection(
+                              !widget.viewModel.isReversed,
+                            );
+                            return;
+                          }
 
-            ...widget.viewModel.contacts.map(
+                          widget.viewModel.changeSort(ContactCompareKey.name);
+                        },
+                        trailingIcon:
+                            widget.viewModel.compareKey ==
+                                ContactCompareKey.name
+                            ? widget.viewModel.isReversed
+                                  ? const Icon(Icons.arrow_downward)
+                                  : const Icon(Icons.arrow_upward)
+                            : null,
+                        child: const Text('Nome'),
+                      ),
+                      MenuItemButton(
+                        closeOnActivate: false,
+                        onPressed: () {
+                          if (widget.viewModel.compareKey ==
+                              ContactCompareKey.balance) {
+                            widget.viewModel.changeSortDirection(
+                              !widget.viewModel.isReversed,
+                            );
+                            return;
+                          }
+
+                          widget.viewModel.changeSort(
+                            ContactCompareKey.balance,
+                          );
+                        },
+                        trailingIcon:
+                            widget.viewModel.compareKey ==
+                                ContactCompareKey.balance
+                            ? widget.viewModel.isReversed
+                                  ? const Icon(Icons.arrow_downward)
+                                  : const Icon(Icons.arrow_upward)
+                            : null,
+                        child: const Text('Saldo'),
+                      ),
+                    ],
+                    builder: (context, controller, child) => TextButton(
+                      onPressed: () => controller.isOpen
+                          ? controller.close()
+                          : controller.open(),
+                      style: TextButton.styleFrom(
+                        backgroundColor: ColorScheme.of(context).secondary,
+                      ),
+                      child: Row(
+                        spacing: 5,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Ordenar",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                              color: ColorScheme.of(context).onSecondary,
+                            ),
+                            textHeightBehavior: TextHeightBehavior(
+                              applyHeightToFirstAscent: false,
+                            ),
+                          ),
+                          Icon(
+                            Icons.sort,
+                            color: ColorScheme.of(context).onSecondary,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  MenuAnchor(
+                    menuChildren: [
+                      MenuItemButton(
+                        closeOnActivate: false,
+                        onPressed: () => widget.viewModel.changeBalanceFilter(
+                          ContactBalanceFilter.all,
+                        ),
+                        trailingIcon:
+                            widget.viewModel.balanceFilter ==
+                                ContactBalanceFilter.all
+                            ? const Icon(Icons.check)
+                            : null,
+                        child: const Text('Todos'),
+                      ),
+                      MenuItemButton(
+                        closeOnActivate: false,
+                        onPressed: () => widget.viewModel.changeBalanceFilter(
+                          ContactBalanceFilter.positive,
+                        ),
+                        trailingIcon:
+                            widget.viewModel.balanceFilter ==
+                                ContactBalanceFilter.positive
+                            ? const Icon(Icons.check)
+                            : null,
+                        child: const Text('Saldo Positivo'),
+                      ),
+                      MenuItemButton(
+                        closeOnActivate: false,
+                        onPressed: () => widget.viewModel.changeBalanceFilter(
+                          ContactBalanceFilter.negative,
+                        ),
+                        trailingIcon:
+                            widget.viewModel.balanceFilter ==
+                                ContactBalanceFilter.negative
+                            ? const Icon(Icons.check)
+                            : null,
+                        child: const Text('Saldo Negativo'),
+                      ),
+                    ],
+                    builder: (context, controller, child) => TextButton(
+                      onPressed: () => controller.isOpen
+                          ? controller.close()
+                          : controller.open(),
+                      style: TextButton.styleFrom(
+                        backgroundColor: ColorScheme.of(context).secondary,
+                      ),
+                      child: Row(
+                        spacing: 5,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Filtrar",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                              color: ColorScheme.of(context).onSecondary,
+                            ),
+                            textHeightBehavior: TextHeightBehavior(
+                              applyHeightToFirstAscent: false,
+                            ),
+                          ),
+                          Icon(
+                            Icons.filter_alt_outlined,
+                            color: ColorScheme.of(context).onSecondary,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ...widget.viewModel.getDisplayedContacts().map(
               (contact) => ContactComponent(
                 contact: contact,
                 goTo: () => _goToContact(contact),

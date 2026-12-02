@@ -3,6 +3,8 @@ import 'package:myledger/models/contact_model.dart';
 import 'package:myledger/repositories/contact_repository.dart';
 import 'package:myledger/routing/routes.dart';
 
+enum ContactBalanceFilter { all, positive, negative }
+
 class HomeViewModel extends ChangeNotifier {
   final ContactRepository _contactRepository;
 
@@ -14,12 +16,14 @@ class HomeViewModel extends ChangeNotifier {
   List<ContactObject> _contacts = [];
   ContactCompareKey _compareKey = ContactCompareKey.balance;
   bool _isReversed = false;
+  ContactBalanceFilter _balanceFilter = ContactBalanceFilter.all;
   bool _isLoading = false;
   String? errorMessage;
 
   List<ContactObject> get contacts => List.unmodifiable(_contacts);
   ContactCompareKey get compareKey => _compareKey;
   bool get isReversed => _isReversed;
+  ContactBalanceFilter get balanceFilter => _balanceFilter;
   bool get isLoading => _isLoading;
 
   Future<void> load() async {
@@ -70,23 +74,38 @@ class HomeViewModel extends ChangeNotifier {
   }
 
   void changeSort(ContactCompareKey key) {
-    if (_compareKey == key) {
-      _isReversed = !_isReversed;
-    } else {
-      _compareKey = key;
-      _isReversed = false;
-    }
+    if (_compareKey == key) return;
+    _compareKey = key;
+    _isReversed = false;
     notifyListeners();
   }
 
-  List<ContactObject> getSortedContacts() {
-    final sorted = [..._contacts];
+  void changeSortDirection(bool isReversed) {
+    if (_isReversed == isReversed) return;
+    _isReversed = isReversed;
+    notifyListeners();
+  }
 
-    switch (_compareKey) {
-      case ContactCompareKey.balance:
-        sorted.sort((a, b) => b.balance.abs().compareTo(a.balance.abs()));
-      case ContactCompareKey.name:
-        sorted.sort((a, b) => a.name.compareTo(b.name));
+  void changeBalanceFilter(ContactBalanceFilter filter) {
+    if (_balanceFilter == filter) return;
+    _balanceFilter = filter;
+    notifyListeners();
+  }
+
+  List<ContactObject> getDisplayedContacts() {
+    final filtered = switch (_balanceFilter) {
+      ContactBalanceFilter.all => _contacts,
+      ContactBalanceFilter.positive =>
+        _contacts.where((contact) => contact.balance > 0).toList(),
+      ContactBalanceFilter.negative =>
+        _contacts.where((contact) => contact.balance < 0).toList(),
+    };
+    final sorted = [...filtered];
+
+    if (_compareKey == ContactCompareKey.balance) {
+      sorted.sort((a, b) => a.balance.compareTo(b.balance));
+    } else {
+      sorted.sort((a, b) => a.name.compareTo(b.name));
     }
 
     return _isReversed ? sorted.reversed.toList() : sorted;
