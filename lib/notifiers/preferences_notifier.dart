@@ -1,47 +1,60 @@
 import 'package:flutter/material.dart';
 import 'package:myledger/models/preferences_model.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:myledger/services/shared_preferences_service.dart';
+import 'package:myledger/utils/result.dart';
 
 class PreferenceNotifier with ChangeNotifier {
-  static final PreferenceNotifier instance = PreferenceNotifier();
-
+  final SharedPreferencesService _preferencesService;
   final Preferences _preferences = Preferences();
 
-  PreferenceNotifier() {
-    _loadPrefs();
-  }
+  PreferenceNotifier(this._preferencesService);
 
-  Future<void> _loadPrefs() async {
-    await SharedPreferences.getInstance().then((prefs) {
-      _preferences.isDarkTheme = prefs.getBool('isDarkTheme') ?? false;
-      _preferences.isUsingLocalContacts =
-          prefs.getBool('isUsingLocalContacts') ?? false;
-    });
+  bool get isDarkTheme => _preferences.isDarkTheme;
+  bool get isUsingLocalContacts => _preferences.isUsingLocalContacts;
+
+  Future<Result<void>> load() async {
+    final darkThemeResult = await _preferencesService.getIsDarkTheme();
+    switch (darkThemeResult) {
+      case Ok<bool>(:final value):
+        _preferences.isDarkTheme = value;
+        break;
+      case Error<bool>(:final error):
+        return Result.error(error);
+    }
+
+    final localContactsResult = await _preferencesService
+        .getIsUsingLocalContacts();
+    switch (localContactsResult) {
+      case Ok<bool>(:final value):
+        _preferences.isUsingLocalContacts = value;
+        break;
+      case Error<bool>(:final error):
+        return Result.error(error);
+    }
+
     notifyListeners();
+    return Result.ok(null);
   }
 
-  Future<void> _savePrefs() async {
-    await SharedPreferences.getInstance().then((prefs) {
-      prefs.setBool('isDarkTheme', _preferences.isDarkTheme);
-      prefs.setBool('isUsingLocalContacts', _preferences.isUsingLocalContacts);
-    });
-  }
+  Future<Result<void>> setDarkTheme(bool newValue) async {
+    if (newValue == _preferences.isDarkTheme) return Result.ok(null);
 
-  get isDarkTheme => _preferences.isDarkTheme;
-
-  set isDarkTheme(bool newValue) {
-    if (newValue == _preferences.isDarkTheme) return;
+    final result = await _preferencesService.setIsDarkTheme(newValue);
+    if (result case Error<void>()) return result;
     _preferences.isDarkTheme = newValue;
-    _savePrefs();
     notifyListeners();
+    return result;
   }
 
-  get isUsingLocalContacts => _preferences.isUsingLocalContacts;
+  Future<Result<void>> setUsingLocalContacts(bool newValue) async {
+    if (newValue == _preferences.isUsingLocalContacts) {
+      return Result.ok(null);
+    }
 
-  set isUsingLocalContacts(bool newValue) {
-    if (newValue == _preferences.isUsingLocalContacts) return;
+    final result = await _preferencesService.setIsUsingLocalContacts(newValue);
+    if (result case Error<void>()) return result;
     _preferences.isUsingLocalContacts = newValue;
-    _savePrefs();
     notifyListeners();
+    return result;
   }
 }

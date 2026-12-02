@@ -4,65 +4,61 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:myledger/models/contact_model.dart';
 import 'package:myledger/models/preferences_model.dart';
+import 'package:myledger/notifiers/preferences_notifier.dart';
 import 'package:myledger/repositories/contact_repository.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:myledger/utils/result.dart';
 
 class PreferencesViewModel extends ChangeNotifier {
   final ContactRepository _contactRepository;
+  final PreferenceNotifier _preferenceNotifier;
 
-  PreferencesViewModel({required ContactRepository contactRepository})
-    : _contactRepository = contactRepository {
-    _load();
-  }
+  PreferencesViewModel({
+    required ContactRepository contactRepository,
+    required PreferenceNotifier preferenceNotifier,
+  }) : _contactRepository = contactRepository,
+       _preferenceNotifier = preferenceNotifier;
 
-  bool _isDarkTheme = false;
-  bool _isUsingLocalContacts = false;
   final PreferenceViewActions _actions = PreferenceViewActions();
 
-  bool get isDarkTheme => _isDarkTheme;
-  bool get isUsingLocalContacts => _isUsingLocalContacts;
+  bool get isDarkTheme => _preferenceNotifier.isDarkTheme;
+  bool get isUsingLocalContacts => _preferenceNotifier.isUsingLocalContacts;
   PreferenceViewActions get actions => _actions;
 
-  Future<void> _load() async {
-    final preferences = await SharedPreferences.getInstance();
-    _isDarkTheme = preferences.getBool('isDarkTheme') ?? false;
-    _isUsingLocalContacts =
-        preferences.getBool('isUsingLocalContacts') ?? false;
-    notifyListeners();
-  }
+  Future<Result<void>> setDarkTheme(bool value) =>
+      _preferenceNotifier.setDarkTheme(value);
 
-  Future<void> setDarkTheme(bool value) async {
-    if (_isDarkTheme == value) return;
-    _isDarkTheme = value;
-    final preferences = await SharedPreferences.getInstance();
-    await preferences.setBool('isDarkTheme', value);
-    notifyListeners();
-  }
+  Future<Result<void>> setUsingLocalContacts(bool value) async {
+    if (value == _preferenceNotifier.isUsingLocalContacts) {
+      return Result.ok(null);
+    }
 
-  Future<void> setUsingLocalContacts(bool value) async {
-    if (_isUsingLocalContacts == value) return;
-    _isUsingLocalContacts = value;
-
-    final preferences = await SharedPreferences.getInstance();
-    await preferences.setBool('isUsingLocalContacts', value);
+    final result = await _preferenceNotifier.setUsingLocalContacts(value);
+    if (result case Error<void>()) return result;
 
     _actions.updatedIsUsingLocalContacts = true;
 
     if (!Platform.isWindows && await FlutterContacts.requestPermission()) {
       if (value) {
-        for (final contact in await FlutterContacts.getContacts()) {
-          await _contactRepository.create(
-            ContactObject(name: contact.displayName),
-          );
-        }
+        final newContacts = await FlutterContacts.getContacts();
+        await Future.wait(
+          newContacts.map((contact) async {
+            await _contactRepository.create(
+              ContactObject(name: contact.displayName),
+            );
+          }),
+        );
       } else {
-        for (final contact in await FlutterContacts.getContacts()) {
-          await _contactRepository.delete(contact.displayName);
-        }
+        final deletedContacts = await FlutterContacts.getContacts();
+        await Future.wait(
+          deletedContacts.map((contact) async {
+            await _contactRepository.delete(contact.displayName);
+          }),
+        );
       }
     }
 
     notifyListeners();
+    return result;
   }
 
   Future<void> eraseData() async {

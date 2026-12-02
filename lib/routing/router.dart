@@ -39,8 +39,10 @@ GoRouter router() => GoRouter(
     GoRoute(
       path: preferencesPath,
       builder: (context, state) => _changeNotifierRoute<PreferencesViewModel>(
-        create: (context) =>
-            PreferencesViewModel(contactRepository: context.read()),
+        create: (context) => PreferencesViewModel(
+          contactRepository: context.read(),
+          preferenceNotifier: context.read(),
+        ),
         builder: (viewModel) => PreferencesView(viewModel: viewModel),
       ),
     ),
