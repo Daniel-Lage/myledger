@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myledger/models/preferences_model.dart';
+import 'package:myledger/utils/result.dart';
 import 'package:myledger/viewmodels/preferences_viewmodel.dart';
 
 class PreferencesView extends StatefulWidget {
@@ -19,7 +20,7 @@ class _PreferencesViewState extends State<PreferencesView> {
         context: context,
         builder: (BuildContext context) => AlertDialog(
           title: Text("Apagar dados?"),
-          content: Text("Dados excluidos não poderão ser reconstituidos."),
+          content: Text("Dados excluídos não poderão ser reconstituídos."),
           actions: [
             IconButton(
               onPressed: () {
@@ -32,6 +33,19 @@ class _PreferencesViewState extends State<PreferencesView> {
           ],
         ),
       );
+
+  Future<void> _updatePreference(Future<Result<void>> Function() update) async {
+    final result = await update();
+    if (!mounted) return;
+
+    if (result case Error<void>(:final error)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Não foi possivel atualizar a preferência: $error'),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,21 +72,27 @@ class _PreferencesViewState extends State<PreferencesView> {
         ),
         body: ListView(
           children: <Widget>[
-            Preference(
+            PreferenceCheckBox(
               title: 'Usar modo noturno',
               enabled: widget.viewModel.isDarkTheme,
-              onDisable: () => widget.viewModel.setDarkTheme(false),
-              onEnable: () => widget.viewModel.setDarkTheme(true),
+              onDisable: () =>
+                  _updatePreference(() => widget.viewModel.setDarkTheme(false)),
+              onEnable: () =>
+                  _updatePreference(() => widget.viewModel.setDarkTheme(true)),
             ),
-            Preference(
+            PreferenceCheckBox(
               unavailable:
                   Platform.isWindows || Platform.isLinux || Platform.isMacOS,
               title: 'Usar contatos locais',
               enabled: widget.viewModel.isUsingLocalContacts,
-              onDisable: () => widget.viewModel.setUsingLocalContacts(false),
-              onEnable: () => widget.viewModel.setUsingLocalContacts(true),
+              onDisable: () => _updatePreference(
+                () => widget.viewModel.setUsingLocalContacts(false),
+              ),
+              onEnable: () => _updatePreference(
+                () => widget.viewModel.setUsingLocalContacts(true),
+              ),
             ),
-            Action(
+            PreferenceButton(
               icon: Icons.delete,
               title: 'Apagar dados',
               onClick: () => _eraseDataDialogBuilder(context),
@@ -84,14 +104,14 @@ class _PreferencesViewState extends State<PreferencesView> {
   }
 }
 
-class Preference extends StatelessWidget {
+class PreferenceCheckBox extends StatelessWidget {
   final String title;
   final bool enabled;
   final bool unavailable;
   final void Function()? onEnable;
   final void Function()? onDisable;
 
-  const Preference({
+  const PreferenceCheckBox({
     super.key,
     required this.title,
     this.unavailable = false,
@@ -121,13 +141,13 @@ class Preference extends StatelessWidget {
         );
 }
 
-class Action extends StatelessWidget {
+class PreferenceButton extends StatelessWidget {
   final String title;
   final bool unavailable;
   final IconData icon;
   final void Function()? onClick;
 
-  const Action({
+  const PreferenceButton({
     super.key,
     required this.title,
     this.unavailable = false,
