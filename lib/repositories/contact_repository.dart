@@ -80,9 +80,6 @@ class ContactRepository {
   }
 
   Future<void> deleteAll() async {
-    final db = await database;
-
-    await db.delete(ContactObject.tableName);
-    await db.delete(PaymentObject.tableName);
+    await _database.resetDatabase(await database);
   }
 }

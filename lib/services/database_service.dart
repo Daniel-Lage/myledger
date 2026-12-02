@@ -3,6 +3,25 @@ import 'package:myledger/models/payment_model.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
+final initContactTable =
+    '''CREATE TABLE ${ContactObject.tableName} (
+        ${ContactObject.nameColumnName} TEXT PRIMARY KEY,
+        ${ContactObject.balanceColumnName} INTEGER NOT NULL
+      )''';
+
+final initPaymentTable =
+    '''CREATE TABLE ${PaymentObject.tableName} (
+        ${PaymentObject.idColumnName} INTEGER PRIMARY KEY,
+        ${PaymentObject.contactNameColumnName} TEXT,
+        ${PaymentObject.valueColumnName} INTEGER,
+        ${PaymentObject.typeColumnName} INTEGER,
+        ${PaymentObject.createdAtColumnName} INTEGER NOT NULL,
+        ${PaymentObject.descriptionColumnName} TEXT
+      )''';
+
+final dropContactTable = 'DROP TABLE IF EXISTS ${ContactObject.tableName}';
+final dropPaymentTable = 'DROP TABLE IF EXISTS ${PaymentObject.tableName}';
+
 class DatabaseService {
   static final DatabaseService instance = DatabaseService._();
   DatabaseService._();
@@ -21,34 +40,21 @@ class DatabaseService {
     return await openDatabase(
       path,
       version: 1,
-      onCreate: (db, version) async {
-        db.execute('''CREATE TABLE ${ContactObject.tableName} (
-        ${ContactObject.nameColumnName} TEXT PRIMARY KEY,
-        ${ContactObject.balanceColumnName} INTEGER NOT NULL
-      )''');
-        db.execute('''CREATE TABLE ${PaymentObject.tableName} (
-        ${PaymentObject.idColumnName} INTEGER PRIMARY KEY,
-        ${PaymentObject.contactNameColumnName} TEXT,
-        ${PaymentObject.valueColumnName} INTEGER,
-        ${PaymentObject.typeColumnName} INTEGER,
-        ${PaymentObject.createdAtColumnName} INTEGER NOT NULL,
-        ${PaymentObject.descriptionColumnName} TEXT
-      )''');
-      },
+      onCreate: (db, version) => createTables(db),
+      onUpgrade: (db, oldVersion, newVersion) => resetDatabase(db),
     );
   }
 
-  Future<void> resetDatabase() async {
-    String databasesPath = await getDatabasesPath();
+  Future<void> createTables(Database? db) async {
+    db ??= await database;
+    await db.execute(initContactTable);
+    await db.execute(initPaymentTable);
+  }
 
-    final path = join(databasesPath, 'main.db');
-
-    final db = await database;
-
-    await db.close();
-
-    await deleteDatabase(path);
-
-    _database = await _initDatabase();
+  Future<void> resetDatabase(Database? db) async {
+    db ??= await database;
+    await db.execute(dropContactTable);
+    await db.execute(dropPaymentTable);
+    await createTables(db);
   }
 }
