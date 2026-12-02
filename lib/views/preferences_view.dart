@@ -22,13 +22,40 @@ class _PreferencesViewState extends State<PreferencesView> {
           title: Text("Apagar dados?"),
           content: Text("Dados excluídos não poderão ser reconstituídos."),
           actions: [
-            IconButton(
+            TextButton(
+              onPressed: () {
+                context.pop();
+              },
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.all(20),
+                foregroundColor: ColorScheme.of(context).onSecondary,
+                backgroundColor: ColorScheme.of(context).primary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              child: Text(
+                "Cancelar",
+                style: TextStyle(color: ColorScheme.of(context).onPrimary),
+              ),
+            ),
+            TextButton(
               onPressed: () {
                 widget.viewModel.eraseData();
                 context.pop();
               },
-              icon: Icon(Icons.remove),
-              style: IconButton.styleFrom(backgroundColor: Colors.red),
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.all(20),
+                foregroundColor: ColorScheme.of(context).onSecondary,
+                backgroundColor: ColorScheme.of(context).error,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              child: Text(
+                "Excluir",
+                style: TextStyle(color: ColorScheme.of(context).onError),
+              ),
             ),
           ],
         ),

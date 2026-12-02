@@ -14,51 +14,49 @@ class PaymentComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 10),
-    child: GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsetsGeometry.directional(start: 20, end: 20),
-        decoration: BoxDecoration(
-          color: ColorScheme.of(context).secondary,
-          borderRadius: BorderRadius.all(Radius.circular(20)),
-        ),
-        height: 50,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              formatSimpleDate(payment.createdAt ?? DateTime.now()),
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
-            ),
+    child: TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        padding: EdgeInsetsGeometry.all(20),
+        backgroundColor: ColorScheme.of(context).secondary,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        foregroundColor: ColorScheme.of(context).onSecondary,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: <Widget>[
+          Text(
+            formatSimpleDate(payment.createdAt ?? DateTime.now()),
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
+          ),
 
-            Row(
-              spacing: payment.type == PaymentType.receiving ? 0 : 3,
-              children: [
-                Text(
-                  (payment.type == PaymentType.sending ? "+" : "-"),
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20,
-                    color: payment.type == PaymentType.receiving
-                        ? ColorScheme.of(context).primary
-                        : ColorScheme.of(context).onPrimary,
-                  ),
+          Row(
+            spacing: payment.type == PaymentType.receiving ? 0 : 3,
+            children: [
+              Text(
+                (payment.type == PaymentType.sending ? "+" : "-"),
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20,
+                  color: payment.type == PaymentType.receiving
+                      ? ColorScheme.of(context).primary
+                      : ColorScheme.of(context).onPrimary,
                 ),
-                Text(
-                  PaymentObject.formatCurrency(payment.value),
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20,
-                    color: payment.type == PaymentType.receiving
-                        ? ColorScheme.of(context).primary
-                        : ColorScheme.of(context).onPrimary,
-                  ),
+              ),
+              Text(
+                PaymentObject.formatCurrency(payment.value),
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 20,
+                  color: payment.type == PaymentType.receiving
+                      ? ColorScheme.of(context).primary
+                      : ColorScheme.of(context).onPrimary,
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     ),
   );
