@@ -154,6 +154,11 @@ class _HomeViewState extends State<HomeView> {
                 spacing: 10,
                 children: <Widget>[
                   MenuAnchor(
+                    style: MenuStyle(
+                      backgroundColor: WidgetStateProperty.all<Color>(
+                        ColorScheme.of(context).secondary,
+                      ),
+                    ),
                     menuChildren: [
                       MenuItemButton(
                         closeOnActivate: false,
@@ -230,6 +235,11 @@ class _HomeViewState extends State<HomeView> {
                     ),
                   ),
                   MenuAnchor(
+                    style: MenuStyle(
+                      backgroundColor: WidgetStateProperty.all<Color>(
+                        ColorScheme.of(context).secondary,
+                      ),
+                    ),
                     menuChildren: [
                       MenuItemButton(
                         closeOnActivate: false,
