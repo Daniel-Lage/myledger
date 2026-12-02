@@ -19,6 +19,10 @@ class _PreferencesViewState extends State<PreferencesView> {
       showDialog<void>(
         context: context,
         builder: (BuildContext context) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          backgroundColor: ColorScheme.of(context).secondary,
           title: Text("Apagar dados?"),
           content: Text("Dados excluídos não poderão ser reconstituídos."),
           actions: [
