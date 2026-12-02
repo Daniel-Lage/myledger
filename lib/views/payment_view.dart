@@ -19,25 +19,27 @@ class _PaymentViewState extends State<PaymentView> {
         builder: (BuildContext context) => AlertDialog(
           backgroundColor: ColorScheme.of(context).secondary,
           title: Text("Excluir pagamento?"),
+          content: Text("O pagamento será excluído permanentemente."),
           actions: [
-            GestureDetector(
-              onTap: () {
+            TextButton(
+              onPressed: () {
                 context.pop();
               },
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                decoration: BoxDecoration(
-                  color: ColorScheme.of(context).primary,
-                  borderRadius: BorderRadius.all(Radius.circular(20)),
-                ),
-                child: Text(
-                  "Cancelar",
-                  style: TextStyle(color: ColorScheme.of(context).onPrimary),
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.all(20),
+                foregroundColor: ColorScheme.of(context).onSecondary,
+                backgroundColor: ColorScheme.of(context).primary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
                 ),
               ),
+              child: Text(
+                "Cancelar",
+                style: TextStyle(color: ColorScheme.of(context).onPrimary),
+              ),
             ),
-            GestureDetector(
-              onTap: () {
+            TextButton(
+              onPressed: () {
                 context.pop();
                 context.pop(
                   PaymentResult(
@@ -46,16 +48,17 @@ class _PaymentViewState extends State<PaymentView> {
                   ),
                 );
               },
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                decoration: BoxDecoration(
-                  color: ColorScheme.of(context).error,
-                  borderRadius: BorderRadius.all(Radius.circular(20)),
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.all(20),
+                foregroundColor: ColorScheme.of(context).onSecondary,
+                backgroundColor: ColorScheme.of(context).error,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text(
-                  "Excluir",
-                  style: TextStyle(color: ColorScheme.of(context).onError),
-                ),
+              ),
+              child: Text(
+                "Excluir",
+                style: TextStyle(color: ColorScheme.of(context).onError),
               ),
             ),
           ],

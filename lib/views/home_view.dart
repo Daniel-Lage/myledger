@@ -208,6 +208,7 @@ class _HomeViewState extends State<HomeView> {
                           : controller.open(),
                       style: TextButton.styleFrom(
                         backgroundColor: ColorScheme.of(context).secondary,
+                        foregroundColor: ColorScheme.of(context).onSecondary,
                       ),
                       child: Row(
                         spacing: 5,
@@ -218,16 +219,12 @@ class _HomeViewState extends State<HomeView> {
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 20,
-                              color: ColorScheme.of(context).onSecondary,
                             ),
                             textHeightBehavior: TextHeightBehavior(
                               applyHeightToFirstAscent: false,
                             ),
                           ),
-                          Icon(
-                            Icons.sort,
-                            color: ColorScheme.of(context).onSecondary,
-                          ),
+                          Icon(Icons.sort),
                         ],
                       ),
                     ),
@@ -277,6 +274,7 @@ class _HomeViewState extends State<HomeView> {
                           : controller.open(),
                       style: TextButton.styleFrom(
                         backgroundColor: ColorScheme.of(context).secondary,
+                        foregroundColor: ColorScheme.of(context).onSecondary,
                       ),
                       child: Row(
                         spacing: 5,
@@ -287,16 +285,12 @@ class _HomeViewState extends State<HomeView> {
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 20,
-                              color: ColorScheme.of(context).onSecondary,
                             ),
                             textHeightBehavior: TextHeightBehavior(
                               applyHeightToFirstAscent: false,
                             ),
                           ),
-                          Icon(
-                            Icons.filter_alt_outlined,
-                            color: ColorScheme.of(context).onSecondary,
-                          ),
+                          Icon(Icons.filter_alt_outlined),
                         ],
                       ),
                     ),
