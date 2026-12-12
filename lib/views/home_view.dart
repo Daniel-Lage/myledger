@@ -308,12 +308,15 @@ class _HomeViewState extends State<HomeView> {
                 ],
               ),
             ),
+
             ...widget.viewModel.getDisplayedContacts().map(
               (contact) => ContactComponent(
                 contact: contact,
                 goTo: () => _goToContact(contact),
               ),
             ),
+
+            SizedBox(height: 90),
           ],
         ),
         floatingActionButton: IconButton(
