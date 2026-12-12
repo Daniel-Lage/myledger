@@ -1,4 +1,4 @@
-package com.example.myledger
+package io.github.daniellage.myledger
 
 import io.flutter.embedding.android.FlutterActivity
 
