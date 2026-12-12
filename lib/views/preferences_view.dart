@@ -101,34 +101,39 @@ class _PreferencesViewState extends State<PreferencesView> {
             },
           ),
         ),
-        body: ListView(
-          children: <Widget>[
-            PreferenceCheckBox(
-              title: 'Usar modo noturno',
-              enabled: widget.viewModel.isDarkTheme,
-              onDisable: () =>
-                  _updatePreference(() => widget.viewModel.setDarkTheme(false)),
-              onEnable: () =>
-                  _updatePreference(() => widget.viewModel.setDarkTheme(true)),
-            ),
-            PreferenceCheckBox(
-              unavailable:
-                  Platform.isWindows || Platform.isLinux || Platform.isMacOS,
-              title: 'Usar contatos locais',
-              enabled: widget.viewModel.isUsingLocalContacts,
-              onDisable: () => _updatePreference(
-                () => widget.viewModel.setUsingLocalContacts(false),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: <Widget>[
+              PreferenceCheckBox(
+                title: 'Usar modo noturno',
+                enabled: widget.viewModel.isDarkTheme,
+                onDisable: () => _updatePreference(
+                  () => widget.viewModel.setDarkTheme(false),
+                ),
+                onEnable: () => _updatePreference(
+                  () => widget.viewModel.setDarkTheme(true),
+                ),
               ),
-              onEnable: () => _updatePreference(
-                () => widget.viewModel.setUsingLocalContacts(true),
+              PreferenceCheckBox(
+                unavailable:
+                    Platform.isWindows || Platform.isLinux || Platform.isMacOS,
+                title: 'Usar contatos locais',
+                enabled: widget.viewModel.isUsingLocalContacts,
+                onDisable: () => _updatePreference(
+                  () => widget.viewModel.setUsingLocalContacts(false),
+                ),
+                onEnable: () => _updatePreference(
+                  () => widget.viewModel.setUsingLocalContacts(true),
+                ),
               ),
-            ),
-            PreferenceButton(
-              icon: Icons.delete,
-              title: 'Apagar dados',
-              onClick: () => _eraseDataDialogBuilder(context),
-            ),
-          ],
+              PreferenceButton(
+                icon: Icons.delete,
+                title: 'Apagar dados',
+                onClick: () => _eraseDataDialogBuilder(context),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -154,21 +159,18 @@ class PreferenceCheckBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) => unavailable
       ? Container()
-      : Padding(
-          padding: EdgeInsetsGeometry.directional(start: 65, top: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              IconButton(
-                onPressed: enabled ? onDisable : onEnable,
-                icon: enabled
-                    ? Icon(Icons.check_box)
-                    : Icon(Icons.check_box_outline_blank),
-              ),
-              Text(title),
-            ],
-          ),
+      : Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            IconButton(
+              onPressed: enabled ? onDisable : onEnable,
+              icon: enabled
+                  ? Icon(Icons.check_box)
+                  : Icon(Icons.check_box_outline_blank),
+            ),
+            Text(title),
+          ],
         );
 }
 
@@ -189,15 +191,12 @@ class PreferenceButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => unavailable
       ? Container()
-      : Padding(
-          padding: EdgeInsetsGeometry.directional(start: 65, top: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              IconButton(onPressed: onClick, icon: Icon(icon)),
-              Text(title),
-            ],
-          ),
+      : Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            IconButton(onPressed: onClick, icon: Icon(icon)),
+            Text(title),
+          ],
         );
 }

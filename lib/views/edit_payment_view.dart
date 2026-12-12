@@ -98,7 +98,7 @@ class _EditPaymentViewState extends State<EditPaymentView> {
           ),
         ),
         body: Padding(
-          padding: EdgeInsetsGeometry.symmetric(vertical: 10),
+          padding: EdgeInsetsGeometry.all(20),
 
           child: Column(
             spacing: 20,
@@ -108,7 +108,7 @@ class _EditPaymentViewState extends State<EditPaymentView> {
                 spacing: 10,
                 children: <Widget>[
                   SizedBox(
-                    width: MediaQuery.of(context).size.width / 2 - 75,
+                    width: MediaQuery.of(context).size.width / 2 - 42,
                     child: TextField(
                       inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
@@ -135,7 +135,7 @@ class _EditPaymentViewState extends State<EditPaymentView> {
                               widget.viewModel.receivingValue == 0
                           ? null
                           : (_) => _editPayment(),
-                      readOnly: widget.viewModel.receivingValue != 0,
+                      enabled: widget.viewModel.receivingValue == 0,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(),
@@ -152,7 +152,7 @@ class _EditPaymentViewState extends State<EditPaymentView> {
                         : Icons.arrow_forward,
                   ),
                   SizedBox(
-                    width: MediaQuery.of(context).size.width / 2 - 75,
+                    width: MediaQuery.of(context).size.width / 2 - 42,
                     child: TextField(
                       inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
@@ -178,7 +178,7 @@ class _EditPaymentViewState extends State<EditPaymentView> {
                               widget.viewModel.receivingValue == 0
                           ? null
                           : (_) => _editPayment(),
-                      readOnly: widget.viewModel.sendingValue != 0,
+                      enabled: widget.viewModel.sendingValue == 0,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(),
@@ -188,27 +188,24 @@ class _EditPaymentViewState extends State<EditPaymentView> {
                   ),
                 ],
               ),
-              SizedBox(
-                width: MediaQuery.of(context).size.width - 105,
-                child: TextField(
-                  controller: _descriptionController,
-                  onSubmitted:
-                      widget.viewModel.sendingValue == 0 &&
-                          widget.viewModel.receivingValue == 0
-                      ? null
-                      : (_) => _editPayment(),
-                  onChanged: (text) {
-                    if (_action == EditPaymentViewAction.none) {
-                      setState(() {
-                        _action = EditPaymentViewAction.description;
-                      });
-                    }
-                  },
-                  keyboardType: TextInputType.text,
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(),
-                    labelText: 'Descrição (opcional)',
-                  ),
+              TextField(
+                controller: _descriptionController,
+                onSubmitted:
+                    widget.viewModel.sendingValue == 0 &&
+                        widget.viewModel.receivingValue == 0
+                    ? null
+                    : (_) => _editPayment(),
+                onChanged: (text) {
+                  if (_action == EditPaymentViewAction.none) {
+                    setState(() {
+                      _action = EditPaymentViewAction.description;
+                    });
+                  }
+                },
+                keyboardType: TextInputType.text,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: 'Descrição (opcional)',
                 ),
               ),
             ],

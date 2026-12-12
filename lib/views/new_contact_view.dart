@@ -36,28 +36,17 @@ class _NewContactViewState extends State<NewContactView> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsetsGeometry.directional(top: 25),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          spacing: 10,
-          children: <Widget>[
-            SizedBox(
-              width: MediaQuery.of(context).size.width - 100,
-              child: TextField(
-                autofocus: true,
-                controller: _controller,
-                onSubmitted: (_) =>
-                    widget.viewModel.canSubmit ? _addContact() : null,
-                onChanged: widget.viewModel.setName,
-                keyboardType: TextInputType.text,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: 'Nome',
-                ),
-              ),
-            ),
-          ],
+        padding: EdgeInsetsGeometry.all(20),
+        child: TextField(
+          autofocus: true,
+          controller: _controller,
+          onSubmitted: (_) => widget.viewModel.canSubmit ? _addContact() : null,
+          onChanged: widget.viewModel.setName,
+          keyboardType: TextInputType.text,
+          decoration: InputDecoration(
+            border: OutlineInputBorder(),
+            labelText: 'Nome',
+          ),
         ),
       ),
       floatingActionButton: IconButton(

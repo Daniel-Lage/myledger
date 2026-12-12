@@ -160,13 +160,15 @@ class _PaymentViewState extends State<PaymentView> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 5,
               children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: Text(
-                    "Pagamento ${widget.viewModel.payment.type == PaymentType.receiving ? "de" : "para"} ${widget.viewModel.contact.name}",
-                    textAlign: TextAlign.start,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                Text(
+                  "Pagamento ${widget.viewModel.payment.type == PaymentType.receiving ? "de" : "para"} ${widget.viewModel.contact.name}",
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                    color: ColorScheme.of(context).onSecondary,
                   ),
                 ),
 
@@ -176,30 +178,27 @@ class _PaymentViewState extends State<PaymentView> {
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600),
                 ),
 
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: Text(
-                    formatDate(widget.viewModel.payment.createdAt!),
-                    textAlign: TextAlign.start,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 20,
-                      color: ColorScheme.of(context).onSecondary,
-                    ),
+                SizedBox(height: 5),
+                Text(
+                  formatDate(widget.viewModel.payment.createdAt!),
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20,
+                    color: ColorScheme.of(context).onSecondary,
                   ),
                 ),
 
-                Padding(
-                  padding: const EdgeInsets.only(top: 20),
-                  child: Text(
-                    widget.viewModel.payment.description! == ""
-                        ? "Pagamento sem descrição"
-                        : widget.viewModel.payment.description!,
-                    textAlign: TextAlign.start,
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: ColorScheme.of(context).onSecondary,
-                    ),
+                SizedBox(height: 15),
+
+                Text(
+                  widget.viewModel.payment.description! == ""
+                      ? "Pagamento sem descrição"
+                      : widget.viewModel.payment.description!,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: ColorScheme.of(context).onSecondary,
                   ),
                 ),
               ],
