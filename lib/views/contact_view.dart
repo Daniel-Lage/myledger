@@ -220,6 +220,8 @@ class _ContactViewState extends State<ContactView> {
                     onTap: () => _goToPayment(payment),
                   ),
                 ),
+
+                SizedBox(height: 90),
               ],
             ),
           ),
