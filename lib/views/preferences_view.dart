@@ -159,7 +159,7 @@ class PreferenceCheckBox extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
+            children: <Widget>[
               IconButton(
                 onPressed: enabled ? onDisable : onEnable,
                 icon: enabled
@@ -194,7 +194,7 @@ class PreferenceButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
+            children: <Widget>[
               IconButton(onPressed: onClick, icon: Icon(icon)),
               Text(title),
             ],
