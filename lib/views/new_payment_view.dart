@@ -56,7 +56,7 @@ class _NewPaymentViewState extends State<NewPaymentView> {
           ),
         ),
         body: Padding(
-          padding: EdgeInsetsGeometry.symmetric(vertical: 10),
+          padding: EdgeInsetsGeometry.all(20),
 
           child: Column(
             spacing: 20,
@@ -66,7 +66,7 @@ class _NewPaymentViewState extends State<NewPaymentView> {
                 spacing: 10,
                 children: <Widget>[
                   SizedBox(
-                    width: MediaQuery.of(context).size.width / 2 - 75,
+                    width: MediaQuery.of(context).size.width / 2 - 42,
                     child: TextField(
                       inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
@@ -85,7 +85,7 @@ class _NewPaymentViewState extends State<NewPaymentView> {
                               widget.viewModel.receivingValue == 0
                           ? null
                           : (_) => _addPayment(),
-                      readOnly: widget.viewModel.receivingValue != 0,
+                      enabled: widget.viewModel.receivingValue == 0,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(),
@@ -103,7 +103,7 @@ class _NewPaymentViewState extends State<NewPaymentView> {
                         : Icons.arrow_forward,
                   ),
                   SizedBox(
-                    width: MediaQuery.of(context).size.width / 2 - 75,
+                    width: MediaQuery.of(context).size.width / 2 - 42,
                     child: TextField(
                       inputFormatters: [
                         FilteringTextInputFormatter.digitsOnly,
@@ -122,7 +122,7 @@ class _NewPaymentViewState extends State<NewPaymentView> {
                               widget.viewModel.receivingValue == 0
                           ? null
                           : (_) => _addPayment(),
-                      readOnly: widget.viewModel.sendingValue != 0,
+                      enabled: widget.viewModel.sendingValue == 0,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(),
@@ -133,21 +133,17 @@ class _NewPaymentViewState extends State<NewPaymentView> {
                   ),
                 ],
               ),
-              SizedBox(
-                width: MediaQuery.of(context).size.width - 105,
-
-                child: TextField(
-                  controller: _descriptionController,
-                  onSubmitted:
-                      widget.viewModel.sendingValue == 0 &&
-                          widget.viewModel.receivingValue == 0
-                      ? null
-                      : (_) => _addPayment(),
-                  keyboardType: TextInputType.text,
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(),
-                    labelText: 'Descrição (opcional)',
-                  ),
+              TextField(
+                controller: _descriptionController,
+                onSubmitted:
+                    widget.viewModel.sendingValue == 0 &&
+                        widget.viewModel.receivingValue == 0
+                    ? null
+                    : (_) => _addPayment(),
+                keyboardType: TextInputType.text,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: 'Descrição (opcional)',
                 ),
               ),
             ],

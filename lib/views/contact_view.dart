@@ -162,76 +162,72 @@ class _ContactViewState extends State<ContactView> {
               },
             ),
           ),
-          body: Center(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 10,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 5,
-                      children: [
-                        Text(
-                          "Saldo com ${widget.viewModel.contact.name}",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
-                            color: ColorScheme.of(context).onSecondary,
-                          ),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 5,
+                    children: [
+                      Text(
+                        "Saldo com ${widget.viewModel.contact.name}",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20,
+                          color: ColorScheme.of(context).onSecondary,
                         ),
+                      ),
 
-                        Row(
-                          spacing: widget.viewModel.contact.balance >= 0
-                              ? 0
-                              : 3,
-                          children: <Widget>[
-                            Text(
-                              widget.viewModel.contact.balance >= 0 ? "+" : "-",
-                              textAlign: TextAlign.start,
-                              style: TextStyle(
-                                fontSize: 30,
-                                fontWeight: FontWeight.bold,
-                              ),
+                      Row(
+                        spacing: widget.viewModel.contact.balance >= 0 ? 0 : 3,
+                        children: <Widget>[
+                          Text(
+                            widget.viewModel.contact.balance >= 0 ? "+" : "-",
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.bold,
                             ),
-                            Text(
-                              PaymentObject.formatCurrency(
-                                widget.viewModel.contact.balance.abs(),
-                              ),
-                              textAlign: TextAlign.start,
-                              style: TextStyle(
-                                fontSize: 30,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        Text(
-                          "Histórico",
-                          textAlign: TextAlign.start,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
                           ),
+                          Text(
+                            PaymentObject.formatCurrency(
+                              widget.viewModel.contact.balance.abs(),
+                            ),
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      Text(
+                        "Histórico",
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
+                ),
 
-                  ...widget.viewModel.payments.map(
-                    (payment) => PaymentComponent(
-                      payment: payment,
-                      onTap: () => _goToPayment(payment),
-                    ),
+                ...widget.viewModel.payments.map(
+                  (payment) => PaymentComponent(
+                    payment: payment,
+                    onTap: () => _goToPayment(payment),
                   ),
+                ),
 
-                  SizedBox(height: 70),
-                ],
-              ),
+                SizedBox(height: 70),
+              ],
             ),
           ),
           floatingActionButton: IconButton(
