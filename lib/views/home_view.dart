@@ -65,16 +65,19 @@ class _HomeViewState extends State<HomeView> {
           leading: IconButton(
             onPressed: _goToPrefs,
             icon: Icon(Icons.settings),
+            tooltip: 'Preferências',
             padding: EdgeInsetsGeometry.all(5),
           ),
         ),
-        body: ListView(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                spacing: 20,
-                children: [
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(10),
+          child: Column(
+            spacing: 10,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                spacing: 10,
+                children: <Widget>[
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.all(20),
@@ -84,7 +87,7 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
+                        children: <Widget>[
                           Text(
                             "A Receber",
                             style: TextStyle(
@@ -119,7 +122,7 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
+                        children: <Widget>[
                           Text(
                             "A Pagar",
                             style: TextStyle(
@@ -147,19 +150,21 @@ class _HomeViewState extends State<HomeView> {
                   ),
                 ],
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Row(
-                spacing: 10,
+              Row(
                 children: <Widget>[
                   MenuAnchor(
                     style: MenuStyle(
                       backgroundColor: WidgetStateProperty.all<Color>(
                         ColorScheme.of(context).secondary,
                       ),
+                      shape: WidgetStateProperty.all<OutlinedBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      visualDensity: VisualDensity.compact,
                     ),
-                    menuChildren: [
+                    menuChildren: <Widget>[
                       MenuItemButton(
                         closeOnActivate: false,
                         onPressed: () {
@@ -177,8 +182,8 @@ class _HomeViewState extends State<HomeView> {
                             widget.viewModel.compareKey ==
                                 ContactCompareKey.name
                             ? widget.viewModel.isReversed
-                                  ? const Icon(Icons.arrow_downward)
-                                  : const Icon(Icons.arrow_upward)
+                                  ? const Icon(Icons.keyboard_arrow_up)
+                                  : const Icon(Icons.keyboard_arrow_down)
                             : null,
                         child: const Text('Nome'),
                       ),
@@ -201,123 +206,92 @@ class _HomeViewState extends State<HomeView> {
                             widget.viewModel.compareKey ==
                                 ContactCompareKey.balance
                             ? widget.viewModel.isReversed
-                                  ? const Icon(Icons.arrow_downward)
-                                  : const Icon(Icons.arrow_upward)
+                                  ? const Icon(Icons.keyboard_arrow_up)
+                                  : const Icon(Icons.keyboard_arrow_down)
                             : null,
                         child: const Text('Saldo'),
                       ),
                     ],
-                    builder: (context, controller, child) => TextButton(
-                      onPressed: () => controller.isOpen
-                          ? controller.close()
-                          : controller.open(),
-                      style: TextButton.styleFrom(
-                        backgroundColor: ColorScheme.of(context).secondary,
-                        foregroundColor: ColorScheme.of(context).onSecondary,
-                      ),
-                      child: Row(
-                        spacing: 5,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text(
-                            "Ordenar",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20,
-                            ),
-                            textHeightBehavior: TextHeightBehavior(
-                              applyHeightToFirstAscent: false,
-                            ),
-                          ),
-                          Icon(Icons.sort),
-                        ],
-                      ),
-                    ),
-                  ),
-                  MenuAnchor(
-                    style: MenuStyle(
-                      backgroundColor: WidgetStateProperty.all<Color>(
-                        ColorScheme.of(context).secondary,
-                      ),
-                    ),
-                    menuChildren: [
-                      MenuItemButton(
-                        closeOnActivate: false,
-                        onPressed: () => widget.viewModel.changeBalanceFilter(
-                          ContactBalanceFilter.all,
+                    builder: (context, controller, child) => Expanded(
+                      child: TextButton(
+                        onPressed: () => controller.isOpen
+                            ? controller.close()
+                            : controller.open(),
+                        style: TextButton.styleFrom(
+                          backgroundColor: ColorScheme.of(context).secondary,
+                          foregroundColor: ColorScheme.of(context).onSecondary,
                         ),
-                        trailingIcon:
-                            widget.viewModel.balanceFilter ==
-                                ContactBalanceFilter.all
-                            ? const Icon(Icons.check)
-                            : null,
-                        child: const Text('Todos'),
-                      ),
-                      MenuItemButton(
-                        closeOnActivate: false,
-                        onPressed: () => widget.viewModel.changeBalanceFilter(
-                          ContactBalanceFilter.positive,
-                        ),
-                        trailingIcon:
-                            widget.viewModel.balanceFilter ==
-                                ContactBalanceFilter.positive
-                            ? const Icon(Icons.check)
-                            : null,
-                        child: const Text('Saldo Positivo'),
-                      ),
-                      MenuItemButton(
-                        closeOnActivate: false,
-                        onPressed: () => widget.viewModel.changeBalanceFilter(
-                          ContactBalanceFilter.negative,
-                        ),
-                        trailingIcon:
-                            widget.viewModel.balanceFilter ==
-                                ContactBalanceFilter.negative
-                            ? const Icon(Icons.check)
-                            : null,
-                        child: const Text('Saldo Negativo'),
-                      ),
-                    ],
-                    builder: (context, controller, child) => TextButton(
-                      onPressed: () => controller.isOpen
-                          ? controller.close()
-                          : controller.open(),
-                      style: TextButton.styleFrom(
-                        backgroundColor: ColorScheme.of(context).secondary,
-                        foregroundColor: ColorScheme.of(context).onSecondary,
-                      ),
-                      child: Row(
-                        spacing: 5,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text(
-                            "Filtrar",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20,
+                        child: Row(
+                          spacing: 5,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: <Widget>[
+                            Text(
+                              "Ordenar",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 20,
+                              ),
+                              textHeightBehavior: TextHeightBehavior(
+                                applyHeightToFirstAscent: false,
+                              ),
                             ),
-                            textHeightBehavior: TextHeightBehavior(
-                              applyHeightToFirstAscent: false,
-                            ),
-                          ),
-                          Icon(Icons.filter_alt_outlined),
-                        ],
+                            Icon(Icons.sort),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
-            ),
 
-            ...widget.viewModel.getDisplayedContacts().map(
-              (contact) => ContactComponent(
-                contact: contact,
-                goTo: () => _goToContact(contact),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  spacing: 5,
+                  children: <Widget>[
+                    FilterButton(
+                      text: "Todos",
+                      isSelected:
+                          widget.viewModel.balanceFilter ==
+                          ContactBalanceFilter.all,
+                      onPressed: () => widget.viewModel.changeBalanceFilter(
+                        ContactBalanceFilter.all,
+                      ),
+                    ),
+
+                    FilterButton(
+                      text: "A Receber",
+                      isSelected:
+                          widget.viewModel.balanceFilter ==
+                          ContactBalanceFilter.positive,
+                      onPressed: () => widget.viewModel.changeBalanceFilter(
+                        ContactBalanceFilter.positive,
+                      ),
+                    ),
+
+                    FilterButton(
+                      text: "A Pagar",
+                      isSelected:
+                          widget.viewModel.balanceFilter ==
+                          ContactBalanceFilter.negative,
+                      onPressed: () => widget.viewModel.changeBalanceFilter(
+                        ContactBalanceFilter.negative,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
 
-            SizedBox(height: 90),
-          ],
+              ...widget.viewModel.getDisplayedContacts().map(
+                (contact) => ContactComponent(
+                  contact: contact,
+                  goTo: () => _goToContact(contact),
+                ),
+              ),
+
+              SizedBox(height: 70),
+            ],
+          ),
         ),
         floatingActionButton: IconButton(
           style: IconButton.styleFrom(
@@ -332,4 +306,38 @@ class _HomeViewState extends State<HomeView> {
       ),
     );
   }
+}
+
+class FilterButton extends StatelessWidget {
+  final String text;
+  final bool isSelected;
+  final void Function()? onPressed;
+
+  const FilterButton({
+    super.key,
+    required this.text,
+    required this.isSelected,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    onPressed: onPressed,
+    style: TextButton.styleFrom(
+      foregroundColor: isSelected
+          ? ColorScheme.of(context).primary
+          : ColorScheme.of(context).onSecondary,
+      side: BorderSide(
+        color: isSelected
+            ? ColorScheme.of(context).primary
+            : ColorScheme.of(context).onSecondary,
+        width: 1,
+      ),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
+      textHeightBehavior: TextHeightBehavior(applyHeightToFirstAscent: false),
+    ),
+  );
 }

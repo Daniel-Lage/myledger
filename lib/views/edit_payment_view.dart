@@ -102,7 +102,7 @@ class _EditPaymentViewState extends State<EditPaymentView> {
 
           child: Column(
             spacing: 20,
-            children: [
+            children: <Widget>[
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 10,
