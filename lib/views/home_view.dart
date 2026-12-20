@@ -212,32 +212,30 @@ class _HomeViewState extends State<HomeView> {
                         child: const Text('Saldo'),
                       ),
                     ],
-                    builder: (context, controller, child) => Expanded(
-                      child: TextButton(
-                        onPressed: () => controller.isOpen
-                            ? controller.close()
-                            : controller.open(),
-                        style: TextButton.styleFrom(
-                          backgroundColor: ColorScheme.of(context).secondary,
-                          foregroundColor: ColorScheme.of(context).onSecondary,
-                        ),
-                        child: Row(
-                          spacing: 5,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: <Widget>[
-                            Text(
-                              "Ordenar",
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 20,
-                              ),
-                              textHeightBehavior: TextHeightBehavior(
-                                applyHeightToFirstAscent: false,
-                              ),
+                    builder: (context, controller, child) => TextButton(
+                      onPressed: () => controller.isOpen
+                          ? controller.close()
+                          : controller.open(),
+                      style: TextButton.styleFrom(
+                        backgroundColor: ColorScheme.of(context).secondary,
+                        foregroundColor: ColorScheme.of(context).onSecondary,
+                      ),
+                      child: Row(
+                        spacing: 5,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: <Widget>[
+                          Text(
+                            "Ordenar",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
                             ),
-                            Icon(Icons.sort),
-                          ],
-                        ),
+                            textHeightBehavior: TextHeightBehavior(
+                              applyHeightToFirstAscent: false,
+                            ),
+                          ),
+                          Icon(Icons.sort),
+                        ],
                       ),
                     ),
                   ),
