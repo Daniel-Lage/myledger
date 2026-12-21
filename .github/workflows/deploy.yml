@@ -7,9 +7,62 @@ on:
   workflow_dispatch:
 
 jobs:
+  check_version:
+    name: Check app version
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.version.outputs.changed }}
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check whether the app version changed
+        id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          current_version=$(sed -nE 's/^version:[[:space:]]*([^[:space:]#]+).*$/\1/p' pubspec.yaml)
+          if [ -z "$current_version" ]; then
+            echo "::error::Could not read the app version from pubspec.yaml"
+            exit 1
+          fi
+          echo "version=$current_version" >> "$GITHUB_OUTPUT"
+
+          if [ "$EVENT_NAME" = "push" ]; then
+            base_sha="$BEFORE_SHA"
+          else
+            base_sha=$(git rev-parse HEAD^ 2>/dev/null || true)
+          fi
+
+          if [ -z "$base_sha" ] || [[ "$base_sha" =~ ^0+$ ]] || ! git cat-file -e "$base_sha:pubspec.yaml" 2>/dev/null; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          previous_version=$(git show "$base_sha:pubspec.yaml" | sed -nE 's/^version:[[:space:]]*([^[:space:]#]+).*$/\1/p')
+          if [ -z "$previous_version" ]; then
+            echo "::error::Could not read the previous app version from pubspec.yaml"
+            exit 1
+          fi
+
+          if [ "$current_version" != "$previous_version" ]; then
+            echo "App version changed from $previous_version to $current_version"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "App version is unchanged ($current_version); skipping release"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     name: Build APK and Create Release
     runs-on: ubuntu-latest
+    needs: check_version
+    if: needs.check_version.outputs.changed == 'true'
     permissions:
       contents: write
 
@@ -55,12 +108,6 @@ jobs:
             printf 'storeFile=app/myledger-release.jks\n'
           } > android/key.properties
 
-      - name: Get Flutter Version
-        id: flutter_version
-        uses: bungabear/flutter_version_read@main
-        with:
-          file: ./pubspec.yaml
-
       - name: Build APK
         run: flutter build apk --release
 
@@ -69,8 +116,8 @@ jobs:
         with:
           artifacts: "build/app/outputs/flutter-apk/*.apk"
           token: ${{ secrets.GITHUB_TOKEN }}
-          tag: build-${{ github.run_number }}
-          name: Build ${{ github.run_number }} - ${{ github.ref_name }}
-          body: "Automated release from ${{ github.ref_name }} using workflow run ${{ github.run_number }}."
+          tag: v${{ needs.check_version.outputs.version }}
+          name: v${{ needs.check_version.outputs.version }}
+          body: "Automated release of version ${{ needs.check_version.outputs.version }} from ${{ github.ref_name }}."
           draft: false
           prerelease: false
