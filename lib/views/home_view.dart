@@ -150,9 +150,14 @@ class _HomeViewState extends State<HomeView> {
                   ),
                 ],
               ),
-              Row(
-                children: <Widget>[
-                  MenuAnchor(
+
+              SingleChildScrollView(
+                clipBehavior: Clip.none,
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  spacing: 5,
+                  children: <Widget>[
+                    MenuAnchor(
                     style: MenuStyle(
                       backgroundColor: WidgetStateProperty.all<Color>(
                         ColorScheme.of(context).secondary,
@@ -239,14 +244,6 @@ class _HomeViewState extends State<HomeView> {
                       ),
                     ),
                   ),
-                ],
-              ),
-
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  spacing: 5,
-                  children: <Widget>[
                     FilterButton(
                       text: "Todos",
                       isSelected:
