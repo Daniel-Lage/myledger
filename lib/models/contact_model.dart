@@ -28,3 +28,10 @@ class ContactCompareFunction {
 }
 
 enum ContactCompareKey { name, balance }
+
+extension ContactCompareKeyExtension on ContactCompareKey {
+  String get title => switch (this) {
+    ContactCompareKey.name => "Nome",
+    ContactCompareKey.balance => "Saldo",
+  };
+}
