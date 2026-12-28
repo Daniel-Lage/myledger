@@ -212,33 +212,16 @@ class _HomeViewState extends State<HomeView> {
                         ),
                       ],
 
-                      builder: (context, controller, child) => TextButton(
+                      builder: (context, controller, child) => IconButton(
                         onPressed: () => controller.isOpen
                             ? controller.close()
                             : controller.open(),
-                        style: TextButton.styleFrom(
+                        style: IconButton.styleFrom(
                           backgroundColor: ColorScheme.of(context).secondary,
                           foregroundColor: ColorScheme.of(context).onSecondary,
                           padding: EdgeInsets.only(left: 10, right: 8),
                         ),
-                        child: Row(
-                          spacing: 5,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: <Widget>[
-                            Text(
-                              "Ordenar",
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 20,
-                                height: 1,
-                              ),
-                              textHeightBehavior: TextHeightBehavior(
-                                applyHeightToLastDescent: false,
-                              ),
-                            ),
-                            Icon(Icons.sort, size: 25),
-                          ],
-                        ),
+                        icon: Icon(Icons.sort, size: 25),
                       ),
                     ),
 
@@ -246,7 +229,7 @@ class _HomeViewState extends State<HomeView> {
                       (filter) => FilterButton(
                         filter: filter,
                         isSelected: widget.viewModel.balanceFilter == filter,
-                        select: (filter) {
+                        select: () {
                           widget.viewModel.changeBalanceFilter(filter);
                         },
                       ),
@@ -284,7 +267,7 @@ class _HomeViewState extends State<HomeView> {
 class FilterButton extends StatelessWidget {
   final ContactBalanceFilter filter;
   final bool isSelected;
-  final void Function(ContactBalanceFilter? filter) select;
+  final void Function() select;
 
   const FilterButton({
     super.key,
@@ -295,36 +278,29 @@ class FilterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextButton(
-    onPressed: () => select(isSelected ? null : filter),
+    onPressed: select,
     style: TextButton.styleFrom(
       foregroundColor: isSelected
           ? ColorScheme.of(context).primary
-          : ColorScheme.of(context).secondary,
+          : ColorScheme.of(context).onSecondary,
       side: BorderSide(
         color: isSelected
             ? ColorScheme.of(context).primary
-            : ColorScheme.of(context).secondary,
+            : ColorScheme.of(context).onSecondary,
         width: 1,
       ),
-      padding: EdgeInsets.only(left: 10, right: isSelected ? 6 : 10),
+      padding: EdgeInsets.only(left: 10, right: 10),
     ),
-    child: Row(
-      spacing: 4,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          filter.title,
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 20,
-            height: 1,
-          ),
-          textHeightBehavior: TextHeightBehavior(
-            applyHeightToLastDescent: false,
-          ),
-        ),
-        if (isSelected) Icon(Icons.close, size: 25),
-      ],
+    child: Text(
+      filter.title,
+      style: TextStyle(
+        fontWeight: FontWeight.w600,
+        fontSize: 20,
+        height: 1,
+      ),
+      textHeightBehavior: TextHeightBehavior(
+        applyHeightToLastDescent: false,
+      ),
     ),
   );
 }

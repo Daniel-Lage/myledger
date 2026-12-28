@@ -3,12 +3,13 @@ import 'package:myledger/models/contact_model.dart';
 import 'package:myledger/repositories/contact_repository.dart';
 import 'package:myledger/routing/routes.dart';
 
-enum ContactBalanceFilter { positive, negative }
+enum ContactBalanceFilter { all,positive, negative }
 
 extension ContactBalanceFilterExtension on ContactBalanceFilter {
   String get title => switch (this) {
-    ContactBalanceFilter.positive => "A Receber",
-    ContactBalanceFilter.negative => "A Pagar",
+    ContactBalanceFilter.all => "Todos",
+    ContactBalanceFilter.positive => "Positivos",
+    ContactBalanceFilter.negative => "Negativos",
   };
 }
 
@@ -23,14 +24,14 @@ class HomeViewModel extends ChangeNotifier {
   List<ContactObject> _contacts = [];
   ContactCompareKey _compareKey = ContactCompareKey.balance;
   bool _isReversed = false;
-  ContactBalanceFilter? _balanceFilter;
+  ContactBalanceFilter _balanceFilter = ContactBalanceFilter.all;
   bool _isLoading = false;
   String? errorMessage;
 
   List<ContactObject> get contacts => List.unmodifiable(_contacts);
   ContactCompareKey get compareKey => _compareKey;
   bool get isReversed => _isReversed;
-  ContactBalanceFilter? get balanceFilter => _balanceFilter;
+  ContactBalanceFilter get balanceFilter => _balanceFilter;
   bool get isLoading => _isLoading;
 
   Future<void> load() async {
@@ -93,7 +94,7 @@ class HomeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void changeBalanceFilter(ContactBalanceFilter? filter) {
+  void changeBalanceFilter(ContactBalanceFilter filter) {
     if (_balanceFilter == filter) return;
     _balanceFilter = filter;
     notifyListeners();
@@ -101,11 +102,12 @@ class HomeViewModel extends ChangeNotifier {
 
   List<ContactObject> getDisplayedContacts() {
     final filtered = switch (_balanceFilter) {
+      ContactBalanceFilter.all =>
+        _contacts.toList(),
       ContactBalanceFilter.positive =>
         _contacts.where((contact) => contact.balance > 0).toList(),
       ContactBalanceFilter.negative =>
         _contacts.where((contact) => contact.balance < 0).toList(),
-      _ => _contacts,
     };
     final sorted = [...filtered];
 
