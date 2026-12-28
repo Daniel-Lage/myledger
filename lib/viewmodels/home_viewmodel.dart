@@ -3,7 +3,7 @@ import 'package:myledger/models/contact_model.dart';
 import 'package:myledger/repositories/contact_repository.dart';
 import 'package:myledger/routing/routes.dart';
 
-enum ContactBalanceFilter { all,positive, negative }
+enum ContactBalanceFilter { all, positive, negative }
 
 extension ContactBalanceFilterExtension on ContactBalanceFilter {
   String get title => switch (this) {
@@ -101,22 +101,36 @@ class HomeViewModel extends ChangeNotifier {
   }
 
   List<ContactObject> getDisplayedContacts() {
-    final filtered = switch (_balanceFilter) {
-      ContactBalanceFilter.all =>
-        _contacts.toList(),
-      ContactBalanceFilter.positive =>
-        _contacts.where((contact) => contact.balance > 0).toList(),
-      ContactBalanceFilter.negative =>
-        _contacts.where((contact) => contact.balance < 0).toList(),
+    final contacts = switch (_balanceFilter) {
+      ContactBalanceFilter.all => [..._contacts],
+      ContactBalanceFilter.positive => [
+        ..._contacts.where((contact) => contact.balance > 0),
+      ],
+      ContactBalanceFilter.negative => [
+        ..._contacts.where((contact) => contact.balance < 0),
+      ],
     };
-    final sorted = [...filtered];
 
-    if (_compareKey == ContactCompareKey.balance) {
-      sorted.sort((a, b) => a.balance.compareTo(b.balance));
-    } else {
-      sorted.sort((a, b) => a.name.compareTo(b.name));
-    }
+    contacts.sort((a, b) {
+      final comparison = switch (_compareKey) {
+        ContactCompareKey.balance =>
+          (a.balance == 0) != (b.balance == 0)
+              ? a.balance == 0
+                    ? _isReversed
+                          ? -1
+                          : 1
+                    : _isReversed
+                    ? 1
+                    : -1
+              : a.balance.compareTo(b.balance),
+        ContactCompareKey.name => a.name.toLowerCase().compareTo(
+          b.name.toLowerCase(),
+        ),
+      };
 
-    return _isReversed ? sorted.reversed.toList() : sorted;
+      return _isReversed ? -comparison : comparison;
+    });
+
+    return contacts;
   }
 }
