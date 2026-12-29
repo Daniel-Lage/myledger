@@ -56,7 +56,7 @@ class _HomeViewState extends State<HomeView> {
             size: 35,
           ),
           title: Text(
-            'Início',
+            'Contatos',
             style: TextStyle(
               fontWeight: FontWeight.w600,
               color: ColorScheme.of(context).onPrimary,
