@@ -79,7 +79,7 @@ O aplicativo utiliza MVVM, separando a apresentação visual, os dados e a comun
 
 ### Passo 1: Transferir o código
 
-Clone o repositório com o comando `git clone https://github.com/Daniel-Lage/myledger.git` ou [baixe o conteudo compactado em ZIP](https://github.com/Daniel-Lage/myledger/archive/refs/heads/main.zip).
+Clone o repositório com o comando `git clone https://github.com/Daniel-Lage/myledger.git` ou [baixe o conteúdo compactado em ZIP](https://github.com/Daniel-Lage/myledger/archive/refs/heads/main.zip).
 
 ### Passo 2: Verificar requisitos do flutter
 
