@@ -50,20 +50,21 @@ Banco de dados: SQLite
 
 O aplicativo utiliza MVVM, separando a apresentação visual, os dados e a comunicação entre essas camadas.
 
-### View
-- `lib/views`: telas da aplicação
-- `lib/components`: componentes reutilizáveis
-- `lib/routing`: configuração de rotas
-- `assets`: arquivos estáticos
-
-### ViewModel
-- `lib/viewmodels`: gerenciamento de estado das telas
-
-### Model
-- `lib/repositories`: acesso aos dados
-- `lib/services`: serviços de banco de dados e preferências
-- `lib/models`: modelos de dados
-
+```
+myledger 
+│ --------- VIEW
+├── assets/
+└── lib/
+    ├── views/
+    ├── components/
+    ├── routing/
+    │ ------------- VIEW MODEL
+    ├── viewmodels/   
+    │ --------------- MODEL
+    ├── repositories/ 
+    ├── services/
+    └── models/
+```
 
 ## Funcionalidades
 
